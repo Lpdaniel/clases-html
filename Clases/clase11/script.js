@@ -49,7 +49,7 @@ if (temperatura > 30) {
 
 const nota = 60;
 
-if (nota < 0 || nota > 100){
+if(nota < 0 || nota > 100){
     console.log("Nota invalida");
 }else if (nota >= 90){
     console.log("A - Excelente");
@@ -92,11 +92,11 @@ esta tambien es bastante elegante y lleva menos linea.*/
 
 if(contrasenaIngresada.length < 8){
     console.log("La contraseña debe tener al menos 8 caracteres");
-} else if (correoIngresado !== correoGuardado){
+}else if (correoIngresado !== correoGuardado){
     console.log("El correo no está registrado");
-} else if (contrasenaIngresada !== contrasenaGuardada){
+}else if (contrasenaIngresada !== contrasenaGuardada){
     console.log("Contraseña incorrecta");
-} else {
+}else {
     console.log("¡Bienvenido, Julio!");
 }
 
@@ -108,12 +108,12 @@ if(contrasenaIngresada.length < 8){
 
 const anio = 2024;
 
-if (anio % 400 === 0) {
+if(anio % 400 === 0) {
     console.log("Año bisiesto (múltiplo de 400)");
-} else if (anio % 100 === 0) {
+}else if (anio % 100 === 0) {
     console.log("Año NO bisiesto (múltiplo de 100)");
-} else if (anio % 4 === 0) {
+}else if (anio % 4 === 0) {
     console.log("Año bisiesto (múltiplo de 4)");
-} else {
+}else {
     console.log("Año no bisiesto");
 }
