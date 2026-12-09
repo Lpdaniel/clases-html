@@ -16,7 +16,7 @@ console.log(vidas); // 2
 // 4. Calcular edad restando mi año de nacimiento con el año actual
 // 5. Guardar si soy estudiante de Software
 // 6. Mostrar mi nombre y mi edad
-// 7. Mostrar el valor de cada variable
+// 7. Mostrar el tipo de cada variable
 // 8. Cambiar el valor de la caja contador sin hacerlo manual
 
 const nombre = "Julio Daniel Lachapelle";
@@ -31,8 +31,8 @@ console.log("Hola me llamo " + nombre + " y tengo " + edad + " años");
 console.log(typeof edad);
 console.log(typeof estudiaSoftware);
 console.log(typeof nombre);
-console.log(typeof anioNacimiento);
-console.log(typeof anioActual);
+console.log(typeof fechaNacimiento);
+console.log(typeof fechaActual);
 
 let contador = 0;
 
