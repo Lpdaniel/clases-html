@@ -51,8 +51,7 @@ const nota = 60;
 
 if (nota < 0 || nota > 100){
     console.log("Nota invalida");
-}
-else if (nota >= 90){
+}else if (nota >= 90){
     console.log("A - Excelente");
 }else if(nota >= 80){
     console.log("B - Muy bien");
@@ -100,6 +99,12 @@ if(contrasenaIngresada.length < 8){
 } else {
     console.log("¡Bienvenido, Julio!");
 }
+
+// 1. Guardar el año que se quiere evaluar en una variable
+// 2. Si el año es divisible exactamente entre 400 -> avisar "Año bisiesto (múltiplo de 400)"
+// 3. Si No, Si el año es divisible exactamente entre 100 -> avisar "Año NO bisiesto (múltiplo de 100)"
+// 4. Si No, Si el año es divisible exactamente entre 4 -> avisar "Año bisiesto (múltiplo de 4)"
+// 5. Si No cumple ninguna de las anteriores -> avisar "Año no bisiesto"
 
 const anio = 2024;
 
