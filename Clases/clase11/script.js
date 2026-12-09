@@ -45,12 +45,12 @@ if (temperatura > 30) {
 // 4. Si No, Si la nota es mayor o igual a 80 -> entregar "B - Muy bien"
 // 5. Si No, Si la nota es mayor o igual a 70 -> entregar "C - Bien"
 // 6. Si No, Si la nota es mayor o igual a 60 -> entregar "D - Suficiente"
-// 7. Si No (es menor que 60) -> entregar "F - Reprobado"
+// 7. Es menor de 60 -> entregar "F - Reprobado"
 
 const nota = 60;
 
 if (nota < 0 || nota > 100){
-    console.log("Nota invalida")
+    console.log("Nota invalida");
 }
 else if (nota >= 90){
     console.log("A - Excelente");
@@ -60,7 +60,7 @@ else if (nota >= 90){
     console.log("C - Bien");
 }else if(nota >= 60){
     console.log("D - Suficiente");
-}else if(nota < 60){
+}else{
     console.log("F - Reprobado");
 }
 
