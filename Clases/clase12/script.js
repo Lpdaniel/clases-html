@@ -54,41 +54,41 @@ console.log(calcularEdad(20030708,20261209))
 3. Si cumple alguna de las dos reglas, confirma que es bisiesto (verdadero); de lo contrario, indica que no lo es (falso).
 */
 function esBisiesto(anio){
-    if ((anio % 4 === 0 && anio % 100 !== 0)|| anio % 400 === 0){
-        return true;
-    }else{
-        return false;
-    }
+    return (anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0;
 }
 
-console.log(esBisiesto(1900))
+console.log(esBisiesto(2000));
 
 /*
 1. Recibe una calificación numérica.
-2. Evalúa el puntaje de mayor a menor para asignar una letra y un mensaje:
+2. Revisa que la calificación este dentro del rango de 0 a 100
+3. Evalúa el puntaje de mayor a menor para asignar una letra y un mensaje:
    - De 90 en adelante: "A - Excelente".
    - De 80 a 89: "B - Muy bien".
    - De 70 a 79: "C - Bien".
    - De 60 a 69: "D - Suficiente".
-3. Si no alcanza ninguno de esos rangos (menor a 60), entrega "F - Reprobado".
+4. Si no alcanza ninguno de esos rangos (menor a 60), entrega "F - Reprobado".
 */
 function obtenerCalificacion(nota){
+    if (nota > 100 || nota < 0){
+        return "Calificacion invalida";
+    }
     if (nota >= 90){
         return "A - Excelente";
     }
     if (nota >= 80){
-        return "B - Muy bien"
+        return "B - Muy bien";
     }
     if (nota >= 70){
-        return "C - Bien"
+        return "C - Bien";
     }
     if (nota >= 60){
-        return "D - Suficiente"
+        return "D - Suficiente";
     }
-return "F - Reprobado" 
+return "F - Reprobado";
 }
 
-console.log(obtenerCalificacion(56))
+console.log(obtenerCalificacion(100));
 
 /*
 1. Guarda un correo y una contraseña válidos como referencia.
@@ -98,26 +98,26 @@ console.log(obtenerCalificacion(56))
 5. Verifica si la contraseña coincide con la guardada; si no, avisa que es incorrecta.
 6. Si pasa todas las revisiones sin errores, entrega el mensaje de bienvenida.
 */
-const correoGuardado = "lpdaniel@gmail.com"
-const contrasenaGuardada = "ikoon2026"
+const correoGuardado = "lpdaniel@gmail.com";
+const contrasenaGuardada = "ikoon2026";
 
 function validarLogin(correo, contrasena){
     if (contrasena.length < 8){
-        return "La contraseña debe de tener mas de 8 caracteres"
+        return "La contraseña debe de tener 8 o mas de 8 caracteres";
     }
     if (correo !== correoGuardado){
-        return "Este correo no se encuentra registrado"
+        return "Este correo no se encuentra registrado";
     }
     if (contrasena !== contrasenaGuardada){
-        return "La contraseña no coincide"
+        return "La contraseña no coincide";
     }
-return "¡Bienvenido Julio!"
+return "¡Bienvenido Julio!";
 }
 
-console.log(validarLogin("lpdaniel@gmail.com","ikoon"))// Caso 1
-console.log(validarLogin("lpdaniel@gmil.com","ikoon2026"))// Caso 2
-console.log(validarLogin("lpdaniel@gmail.com","ikoon206"))// Caso 3
-console.log(validarLogin("lpdaniel@gmail.com","ikoon2026"))// Caso 4
+console.log(validarLogin("lpdaniel@gmail.com","ikoon")); // Caso 1
+console.log(validarLogin("lpdaniel@gmil.com","ikoon2026")); // Caso 2
+console.log(validarLogin("lpdaniel@gmail.com","ikoon206")); // Caso 3
+console.log(validarLogin("lpdaniel@gmail.com","ikoon2026")); // Caso 4
 
 /* Compáralo con la clase 11, donde tenías que cambiar variables a mano para cada caso. 
 ¿Qué ventaja ves? Responde en un comentario. 
@@ -132,23 +132,26 @@ RETO 1:
 2. Llama a la función esBisiesto pasándole ese mismo año para saber si es verdadero o falso.
 3. Si es bisiesto, devuelve 29 días; de lo contrario, devuelve 28 días.
 */
-function diasDeFrebero(anio){
+function diasDeFebrero(anio){
     if(esBisiesto(anio)){
-        return 29 + " Es bisiesto";
+        return 29;
     }else {
-        return 28 + " No es bisiesto";
+        return 28;
     }
 }
 
-console.log(diasDeFrebero(2024));
-console.log(diasDeFrebero(1900));
+console.log(diasDeFebrero(2024));
+console.log(diasDeFebrero(1900));
 
 /*
 RETO 2:
 1. Recibe tres números (a, b y c).
 2. Comprueba si 'a' es mayor o igual que 'b' Y también mayor o igual que 'c'; si es así, devuelve 'a'.
-3. Si no, comprueba si 'b' es mayor o igual que 'a' Y mayor o igual que 'c'; si es así, devuelve 'b'.
+3. Si no, comprueba si b es mayor o igual que 'c'; si es así, devuelve 'b'.
 4. Si ninguno de los dos anteriores ganó, significa que 'c' es el mayor (o empata con todos), así que devuelve 'c'.
+
+Nota: No hace falta comprobar b con a porque ya en la primera condicion donde a se comparo con b, b resulto ganadora
+por ende la comparacion nuevamente no es necesaria y podemos pasar directamente a la comparacion de b con c.
 */
 
 function mayorDeTres(a, b, c){
