@@ -57,7 +57,10 @@ function esBisiesto(anio){
     return (anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0;
 }
 
+console.log(esBisiesto(2024));
+console.log(esBisiesto(2023));
 console.log(esBisiesto(2000));
+console.log(esBisiesto(1900));
 
 /*
 1. Recibe una calificación numérica.
@@ -85,10 +88,14 @@ function obtenerCalificacion(nota){
     if (nota >= 60){
         return "D - Suficiente";
     }
-return "F - Reprobado";
+    return "F - Reprobado";
 }
 
 console.log(obtenerCalificacion(100));
+console.log(obtenerCalificacion(80));
+console.log(obtenerCalificacion(70));
+console.log(obtenerCalificacion(60));
+console.log(obtenerCalificacion(-59));
 
 /*
 1. Guarda un correo y una contraseña válidos como referencia.
@@ -111,7 +118,7 @@ function validarLogin(correo, contrasena){
     if (contrasena !== contrasenaGuardada){
         return "La contraseña no coincide";
     }
-return "¡Bienvenido Julio!";
+    return "¡Bienvenido Julio!";
 }
 
 console.log(validarLogin("lpdaniel@gmail.com","ikoon")); // Caso 1
@@ -150,8 +157,15 @@ RETO 2:
 3. Si no, comprueba si b es mayor o igual que 'c'; si es así, devuelve 'b'.
 4. Si ninguno de los dos anteriores ganó, significa que 'c' es el mayor (o empata con todos), así que devuelve 'c'.
 
-Nota: No hace falta comprobar b con a porque ya en la primera condicion donde a se comparo con b, b resulto ganadora
-por ende la comparacion nuevamente no es necesaria y podemos pasar directamente a la comparacion de b con c.
+Nota: No hace falta volver a comparar 'b' con 'a' en la segunda condición. 
+Si el programa llega a esta línea, significa que 'a' ya falló la primera prueba 
+y quedó descartado como el número mayor (ya sea porque perdió contra 'b' o porque 
+perdió contra 'c'). 
+
+Incluso en el caso donde 'a' fuera mayor que 'b', el único motivo por el que 'a' 
+pudo fallar arriba es porque 'c' era todavía más grande que 'a' (y por lógica, 
+también más grande que 'b'). Por lo tanto, repetir la comparación contra 'a' es 
+redundante y basta con enfrentar directamente a 'b' contra 'c'.
 */
 
 function mayorDeTres(a, b, c){
@@ -161,7 +175,7 @@ function mayorDeTres(a, b, c){
     if (b >= c){
         return b;
     }
-return c;
+    return c;
 }
 
 console.log(mayorDeTres(1,2,3)) //Caso 1
