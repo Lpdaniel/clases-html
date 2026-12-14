@@ -1,0 +1,13 @@
+.cuadro1 {
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.numero.myr {
+  color: #e63946;
+}
+.numero.mnr {
+  color: purple;
+}

@@ -107,3 +107,18 @@ h1 {
     0 0 80px rgb(183, 0, 255);
 
 }
+
+/* Clase para colocarle al mensaje final del login */
+.exito{
+    color: green;
+    font-weight: bold;
+}
+
+.error{
+    color: red;
+    font-weight: bold;
+}
+
+.oculto{
+    display: none;
+}

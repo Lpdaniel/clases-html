@@ -12,7 +12,7 @@
             <p class="logazo">IKOON</p>
             <h1>Iniciar sesión</h1>
         </header>
-        <form action="#" class="frm">
+        <form action="#" class="frm" id="formLogin">
             <div class="cmp">
                 <label for="correo">Correo:</label>
                 <input type="email" id="correo" name="correo" placeholder="tu@gmail.com"
@@ -22,6 +22,7 @@
             <div class="cmp">
                 <label for="contrasena">Contraseña:</label>
                 <input type="password" id="contrasena" name="contrasena" required>
+                <p id="contador-contrasena" class="oculto"></p>
             </div>
 
             <div class="ops">
@@ -30,12 +31,14 @@
             </div>
 
             <div class="btn">
-                <button type="submit">Entrar</button>
+                <button type="submit" id="btnEntrar">Entrar</button>
                 <a href="#">Register</a>
 
             </div>
         </form>
+        <p id="mensaje"></p>
     </main>
     
+    <script src="script.js"></script>
 </body>
 </html>
