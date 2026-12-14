@@ -54,7 +54,7 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font: 0.875rem;
+    font-size: 0.875rem;
 }
 
 

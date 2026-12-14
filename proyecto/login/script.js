@@ -93,22 +93,13 @@ formulario.addEventListener("submit", function(evento){
     }
 });
 
-// 1. Crea una constante llamada "contadorDeCaracter" para conectar el párrafo del contador desde el HTML usando su ID.
-// 2. Crea una constante llamada "minimo" y guárdale el número 8.
-// --- LÓGICA DEL CONTADOR EN VIVO ---
-// 3. Agrega un escuchador de eventos al campo de contraseña ("inputClave") para detectar cuando el usuario escriba ('input').
-// 4. Dentro del evento, crea una constante llamada "longitud" que guarde cuántos caracteres lleva escritos el usuario.
-// 5. Usa una condición (if) para revisar si "longitud" es menor que "minimo":
-// 6. Si es menor: cambia el texto del contador para mostrar cuántos lleva, el mínimo y que aún faltan caracteres.
-// 7. Quítale la clase 'exito' y agrégale la clase 'error'.
-// 8. En caso contrario (else, si ya alcanzó o superó el mínimo):
-// 9. Cambia el texto del contador para mostrar que la cantidad de caracteres es válida.
-// 10. Quítale la clase 'error' y agrégale la clase 'exito'.
-// --- EXTRA: MOSTRAR Y OCULTAR EL CONTADOR ---
-// 11. Agrega un escuchador de eventos a "inputClave" para detectar cuando el usuario haga clic o entre al campo ('focus').
-// 12. Dentro de este evento, quítale la clase 'oculto' a "contadorDeCaracter" para que aparezca en pantalla.
-// 13. Agrega otro escuchador de eventos a "inputClave" para detectar cuando el usuario salga del campo ('blur').
-// 14. Dentro de este evento, agrégale la clase 'oculto' a "contadorDeCaracter" para volver a esconderlo.
+// creamos una caja donde se almacene el minimo de caracteres
+// creamos una caja igual donde se almacene el contenido de la etiqueta donde mostraremos el mensaje
+// luego le colocamos un evento de escucha el cual cuando el usuario interactua con esta corre la funcion indicada
+// dicha funcion va a tener una caja interna donde se guarda la cantidad de letras que el usuario a colocado
+// luego va a validar que la cantidad de letras sean menor al minimo indicado
+// si es menor entonces aparece un mensaje indicando que le faltan caracteres y estara en rojo
+// si es mayor al minimo entonces se le quitara el color rojo y se pondra verde y saldra un mensaje positivo
 
 
 inputClave.addEventListener("focus", () => {

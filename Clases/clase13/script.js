@@ -2,14 +2,13 @@ const edad = document.getElementById("edad");
 const salida = document.getElementById("salida");
 const nada = document.getElementById("Edad");
 
-
-    console.log(edad.value); //no trae nada viene en blanco
-    console.log(typeof edad.value); //es tipo string como me explicaste
-    console.log(edad.value + 5); //trae 5 pero tipo texto
-    console.log(Number(edad.value) + 5); //este trae 5 pero tipo numero
-    console.log(salida.textContent); //trae "Hola"
-    console.log(nada); //no trae nada "null"
-    salida.textContent = "Adiós"; //Cambia el mensaje de despedida, de Hola a Adios
+console.log(edad.value); // trae "20" (lo que está escrito en la caja)
+console.log(typeof edad.value); // sigue siendo tipo string, porque todo lo que viene de un input es texto
+console.log(edad.value + 5); // trae "205" tipo texto (como "20" es string, pega el 5 al lado en vez de sumarlo)
+console.log(Number(edad.value) + 5); // este trae 25 tipo número (al convertir "20" a número primero, sí hace la suma real)
+console.log(salida.textContent); // trae "Hola"
+console.log(nada); // no trae nada "null" (porque el id "Edad" con mayúscula no existe en el HTML)
+salida.textContent = "Adiós"; // Cambia el mensaje de despedida, de Hola a Adiós
 
 /*  
   --- RESPUESTA PARTE A (Con "20" escrito en la caja) ---
