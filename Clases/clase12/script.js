@@ -42,11 +42,11 @@ console.log(despedir());
 4. Entrega la edad exacta.
 */
 function calcularEdad(fechaNacimiento,fechaActual){
-    const edad = Math.floor((fechaActual - fechaNacimiento) / 10000)
+    const edad = Math.floor((fechaActual - fechaNacimiento) / 10000);
     return edad;
 }
 
-console.log(calcularEdad(20030708,20261209))
+console.log(calcularEdad(20030708,20261209));
 
 /*
 1. Recibe un año.
@@ -178,8 +178,8 @@ function mayorDeTres(a, b, c){
     return c;
 }
 
-console.log(mayorDeTres(1,2,3)) //Caso 1
-console.log(mayorDeTres(9,2,5)) //Caso 2
-console.log(mayorDeTres(4,8,1)) //Caso 3
-console.log(mayorDeTres(7,7,2)) //Caso 4
-console.log(mayorDeTres(5,5,5)) //Caso 5
+console.log(mayorDeTres(1,2,3)); //Caso 1
+console.log(mayorDeTres(9,2,5)); //Caso 2
+console.log(mayorDeTres(4,8,1)); //Caso 3
+console.log(mayorDeTres(7,7,2)); //Caso 4
+console.log(mayorDeTres(5,5,5)); //Caso 5
