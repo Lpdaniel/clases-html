@@ -54,7 +54,7 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font: 0.875remss;
+    font-size: 0.875rem;
 }
 
 
@@ -106,4 +106,19 @@ h1 {
     0 0 40px rgb(204, 0, 255),
     0 0 80px rgb(183, 0, 255);
 
+}
+
+/* Clase para colocarle al mensaje final del login */
+.exito{
+    color: green;
+    font-weight: bold;
+}
+
+.error{
+    color: red;
+    font-weight: bold;
+}
+
+.oculto{
+    display: none;
 }
