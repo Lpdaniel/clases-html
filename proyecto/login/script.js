@@ -49,7 +49,7 @@
   interactúa con la página. La única diferencia aquí es la escritura: se omite la palabra "function"
   y se coloca una flecha (=>) entre los paréntesis de los parámetros y las llaves del código.
 */
-
+/*
 const correoGuardado = "lpdaniel@gmail.com";
 const contrasenaGuardada = "ikoon2026";
 const mensajeExito = "¡Bienvenido Julio!";
@@ -92,7 +92,7 @@ formulario.addEventListener("submit", function(evento){
         mensaje.classList.add("error");
     }
 });
-
+*/
 // creamos una caja donde se almacene el minimo de caracteres
 // creamos una caja igual donde se almacene el contenido de la etiqueta donde mostraremos el mensaje
 // luego le colocamos un evento de escucha el cual cuando el usuario interactua con esta corre la funcion indicada
@@ -101,7 +101,7 @@ formulario.addEventListener("submit", function(evento){
 // si es menor entonces aparece un mensaje indicando que le faltan caracteres y estara en rojo
 // si es mayor al minimo entonces se le quitara el color rojo y se pondra verde y saldra un mensaje positivo
 
-
+/*
 inputClave.addEventListener("focus", () => {
     contadorDeCaracter.classList.remove("oculto");
 });
@@ -123,3 +123,4 @@ inputClave.addEventListener("input", ()=>{
         contadorDeCaracter.classList.add("exito");
     }
 });
+*/
