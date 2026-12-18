@@ -164,7 +164,7 @@ function contarAprobados(notas){
             contar++;
         }
     }
-    return "Estas son las cantidades de aprobado: " + contar
+    return "Estas son las cantidades de aprobado: " + contar;
 }
 console.log(contarAprobados([85, 59, 60, 50, 75]));
 console.log(contarAprobados([-5, 50, 40, 85]));
@@ -191,9 +191,9 @@ function mayorDeLista(numeros) {
     return "El numero mayor es: " + myr;
 }
 
-console.log(mayorDeLista([20,40,15,50,60,45,70]))
+console.log(mayorDeLista([20,40,15,50,60,45,70]));
 console.log(mayorDeLista([-5, -2, -9]));
-console.log(mayorDeLista([7]))
+console.log(mayorDeLista([7]));
 
 // Funcion: existe(lista, valor)
 // Creo una pequeña variable donde guardare los datos de prueba
