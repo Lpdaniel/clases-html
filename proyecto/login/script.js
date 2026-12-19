@@ -49,30 +49,59 @@
   interactúa con la página. La única diferencia aquí es la escritura: se omite la palabra "function"
   y se coloca una flecha (=>) entre los paréntesis de los parámetros y las llaves del código.
 */
-/*
-const correoGuardado = "lpdaniel@gmail.com";
-const contrasenaGuardada = "ikoon2026";
-const mensajeExito = "¡Bienvenido Julio!";
 
-function validarLogin(correo, contrasena){
-    if (contrasena.length < 8){
-        return "La contraseña debe de tener 8 o mas de 8 caracteres";
+// Parte C: tu login con varios usuarios
+// Creamos cajas que van a funcionar como base de datos, correo, contraseña, nombre y demas.
+
+const correos = ["lpdaniel@gmail.com", "maria@gmail.com", "pedro@gmail.com"];
+const contrasenas = ["ikoon2026", "maria12345", "pedro2026"];
+const nombres = ["Julio", "María", "Pedro"];
+const prefijoExito = "¡Bienvenido, ";
+const minimo = 8;
+
+// Utilizamos la función validar login pero mejorada para que pueda buscar entre los distintios correos y contraseñas
+// En este caso la funcion validara primero si la cantidad de caracteres que recibe el parametro contraseña es menor al colocado en la caja minimo
+// Si es menor entonces retorna un mensaje indicando que aun le faltan caracteres
+// luego creamos una estructura de control "for" que va a funcionar para recorrer toda nuestra base de correos y validar si el correo que el usuario ingresa existe
+// Si esta incorrecto entonces mostrara un mensaje indicando la situacion
+// Si esta correcto entonces pasamos a validar si la contraseña colocada coincide con la que tenemos en nuestra base de datos, esta sera validada en la misma secuencia que el correo
+// Si esta incorrecto entonces mostrara un mensaje indicando la situacion
+// Si esta correcto entonces mostrara el mensaje de bienvenida guardado en la caja y el nombre del usuario que esta ingresando
+
+function validarLogin(correo,contrasena){
+    if(contrasena.length < minimo){
+        return "La contraseña debe de contener 8 o mas caracteres";
     }
-    if (correo !== correoGuardado){
-        return "Este correo no se encuentra registrado";
+    
+    for(let i = 0; i < correos.length; i++){
+        if(correo === correos[i]){
+            if(contrasena === contrasenas[i]){
+                return prefijoExito + nombres[i] + "!";
+            }else{
+                return "Contraseña incorrecta";
+            }
+        }
     }
-    if (contrasena !== contrasenaGuardada){
-        return "La contraseña no coincide";
-    }
-    return mensajeExito;
+    return "correo invalido";
 }
+
+// En esta parte creamos cajas que van a guardar el elemento de nuestra esctructura HTML, basicamente es el enlace entre JS y HTML
 
 const formulario = document.getElementById("formLogin");
 const inputCorreo = document.getElementById("correo");
 const inputClave = document.getElementById("contrasena");
-const mensaje = document.getElementById("mensaje");
 const contadorDeCaracter = document.getElementById("contador-contrasena");
-const minimo = 8;
+const mensaje = document.getElementById("mensaje");
+
+// Creamos un evento o le colocamos un oido al formulario en html
+// Colocamos un preventDefault que cancela la accion por defecto qune el navegador haria cunando ocurre un evento, sin detener el resto de js
+// luego creamos dos cajas vacias que van a ser igual al valor que contengan los input correo y contraseña
+// Luego creamos otra caja que va a contener el resultado de la funcion validar en la cual se van a ir como parametro los valores recibidos de los input
+// luego validamos que dependiendo del resultado obtenido entonces tendra un color diferente
+/* Por que dejaba de funcionar el verde y como lo solucione:
+   El verde dejaba de aplicarse cuando el mensaje de extio variaba o cuando se alternaba entre intentos fallidos y exitos sin limpiar
+   la clase anterior. Se soluciono usando startsWith(prefijoExito) para detectar el inicio del mensaje de extito y alternando classList.remove()
+   y classList.add() entre "exito" y "error". */
 
 formulario.addEventListener("submit", function(evento){
     evento.preventDefault();
@@ -80,11 +109,11 @@ formulario.addEventListener("submit", function(evento){
     const correoIngresado = inputCorreo.value;
     const claveIngresada = inputClave.value;
 
-    const resultado = validarLogin(correoIngresado, claveIngresada);
+    const resultado = validarLogin(correoIngresado,claveIngresada);
 
     mensaje.textContent = resultado;
 
-    if(resultado === mensajeExito){
+    if(resultado.startsWith(prefijoExito)){
         mensaje.classList.remove("error");
         mensaje.classList.add("exito");
     }else{
@@ -92,16 +121,15 @@ formulario.addEventListener("submit", function(evento){
         mensaje.classList.add("error");
     }
 });
-*/
-// creamos una caja donde se almacene el minimo de caracteres
-// creamos una caja igual donde se almacene el contenido de la etiqueta donde mostraremos el mensaje
-// luego le colocamos un evento de escucha el cual cuando el usuario interactua con esta corre la funcion indicada
-// dicha funcion va a tener una caja interna donde se guarda la cantidad de letras que el usuario a colocado
-// luego va a validar que la cantidad de letras sean menor al minimo indicado
-// si es menor entonces aparece un mensaje indicando que le faltan caracteres y estara en rojo
-// si es mayor al minimo entonces se le quitara el color rojo y se pondra verde y saldra un mensaje positivo
 
-/*
+// Empezamos colocandole un oido o evento al inputClave para que en cuanto el usuario de click en este se desplace hacia arriba para que salga el mensaje cuando empiece a escribir
+// Luego colocamos otro oido o evento que haga lo contrario que al usuario hacer click fuera del input entonces se oculte el mensaje
+// Luego le colocamos un oido o evento que al usuario introducir datos entonces lleve la siguiente funcion
+// Primero vamos a crear una caja dentro de la funcion que almacene el valor recibido en el input
+// luego vamos a validar si la cantidad de caracteres recibidos en el valor del input es menor al minimo
+// En caso de que sea menor entonces mostrara un mensaje indicando que faltan caracteres en rojo
+// En caso de que sea mayor entonces mostrara un mensaje indicando que esta listo en verde
+
 inputClave.addEventListener("focus", () => {
     contadorDeCaracter.classList.remove("oculto");
 });
@@ -110,17 +138,15 @@ inputClave.addEventListener("blur", () => {
     contadorDeCaracter.classList.add("oculto");
 });
 
-inputClave.addEventListener("input", ()=>{
-    const longitud = inputClave.value.length;
-
-    if(longitud < minimo){
-        contadorDeCaracter.textContent = longitud + " / " + minimo + " faltan caracteres aun";
+inputClave.addEventListener("input", () =>{
+    let contador = inputClave.value;
+    if(contador.length < minimo){
         contadorDeCaracter.classList.remove("exito");
         contadorDeCaracter.classList.add("error");
+        contadorDeCaracter.textContent = contador.length + " / " + minimo + " Faltan caracteres, deben de ser 8 o mas!";
     }else{
-        contadorDeCaracter.textContent = longitud + " / " + minimo + " cantidad de caracteres valido";
         contadorDeCaracter.classList.remove("error");
         contadorDeCaracter.classList.add("exito");
+        contadorDeCaracter.textContent = contador.length + " / " + minimo + " Listo";
     }
 });
-*/

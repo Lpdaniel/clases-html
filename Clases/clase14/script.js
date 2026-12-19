@@ -1,5 +1,5 @@
-// Ejemplos
 // Ejemplo 1
+
 /*
 const  frutas = ["manzana", "pera", "uva"];
 
@@ -10,21 +10,21 @@ console.log(frutas[2]);
 frutas[1] = "mangos";
 console.log(frutas);
 
-console.log(frutas.length); //Cuenta la cantidades de opciones
-console.log(frutas[frutas.length - 1]);//el ultimo indice siempre es uno menos que la cantidad
+console.log(frutas.length); // Cuenta la cantidades de opciones
+console.log(frutas[frutas.length - 1]); // el ultimo indice siempre es uno menos que la cantidad
 
-frutas.push("kiwi"); //Anade al final
-console.log(frutas); //quita el ultimo
+frutas.push("kiwi"); // Anade al final
+console.log(frutas); // quita el ultimo
 frutas.pop();
 console.log(frutas);
 
-//?Pero que non era const? Como puede cambiar?
-//Const significa que la variable siempre apunta a la misma estanteria. No puedes
-//cambiarla por otra estanteria, pero si puedes cambiar lo que hay en los huecos.
+// Pero que non era const? Como puede cambiar?
+// Const significa que la variable siempre apunta a la misma estanteria. No puedes
+// cambiarla por otra estanteria, pero si puedes cambiar lo que hay en los huecos.
 
-//const fruta = ["manzana"];
-//fruta.push("pera");
-//fruta = ["otra", "lista"]; //Error: cambiar la estanteria entera
+// const fruta = ["manzana"];
+// fruta.push("pera");
+// fruta = ["otra", "lista"]; // Error: cambiar la estanteria entera
 
 const notas = [102, 100, 155];
 
@@ -32,7 +32,7 @@ for (let i = 0; i < notas.length; i++){
     console.log("posicion " + i + ": " + notas[i]);
 }
 
-//Patron 1: Acumular (Sumar todo)
+// Patron 1: Acumular (Sumar todo)
 
 let total = 0;
 
@@ -40,21 +40,23 @@ for (let i = 0; i < notas.length; i++){
     total = total + notas[i];
     
 }
-console.log(total)
 
-//Patron 2: Contar (cuantos cumplen algo)
+console.log(total);
+
+// Patron 2: Contar (cuantos cumplen algo)
 
 let aprobados = 0;
 
 for (let i = 0; i < notas.length; i++){
-    if(notas[i] >= 60){
-        aprobados++
+    if(notas[i] >= 60);
+        aprobados++;
     }
 }
 
-console.log(aprobados)
+console.log(aprobados);
 
-//Patron 3: Buscar (esta o no esta?)
+// Patron 3: Buscar (esta o no esta?)
+
 function existe(lista, valorBuscado){
     for(let i = 0; i < lista.length; i++){
         if(lista[i] === valorBuscado){
@@ -65,10 +67,12 @@ function existe(lista, valorBuscado){
     }
     return false;
 }
-frutas.push("piña")
+
+frutas.push("piña");
+
 console.log(existe(frutas,"piña"));
 
-//Patron 4: El mayor (el "record")
+// Patron 4: El mayor (el "record")
 
 let mayor = notas[0];
 
@@ -78,8 +82,11 @@ for (let i = 1; i < notas.length; i++){
         
     }
 }
-console.log(mayor)
-//Plan A: predecir
+
+console.log(mayor);
+*/
+
+// Plan A: predecir
 
 const colores = ["rojo", "verde", "azul", "negro"];
 
@@ -90,9 +97,16 @@ console.log(colores[colores.length - 1]); // resultado: negro
 colores.push("blanco");
 console.log(colores.length); // resultado: 5
 colores[0] = "amarillo";
-console.log(colores[0] + " y " + colores[4]); //resultado amarillo y blanco
+console.log(colores[0] + " y " + colores[4]); // resultado amarillo y blanco
 
 let suma = 0;
+
+/* Prueba de escritorio para nums = [3, 7, 2] (length = 3):
+   - Inicio: suma = 0
+   - i = 0 (0 < 3): nums[0] = 3 -> suma = 0 + 3 = 3
+   - i = 1 (1 < 3): nums[1] = 7 -> suma = 3 + 7 = 10
+   - i = 2 (2 < 3): nums[2] = 2 -> suma = 10 + 2 = 12
+   - i = 3 (3 < 3 es false): sale del bucle, suma final = 12 */
 
 const nums = [3, 7, 2];
 for(let i = 0; i < nums.length; i++){
@@ -100,8 +114,9 @@ for(let i = 0; i < nums.length; i++){
 }
 
 console.log(suma); // Resultado: como el console.log se encuentra fuera mostrara el resultado total: 12
+/*
 
-//Plan B: funciones con listas
+// Plan B: funciones con listas
 
 
 // Cada funcion recibira un array como parametor y devolvera con return con su pseudocodigo encima y al menos 3 casos de prueba.
@@ -120,11 +135,9 @@ function sumarLista(numeros){
     return suma;
 }
 
-/*
 console.log(sumarLista([10, 20, 30])); // Resultado: 60
 console.log(sumarLista([-5, 10, -2])); // Resultado: 3
 console.log(sumarLista([])); // Resultado: 0
-*/
 
 // Funcion: promedio(numeros)
 // Crear una funcion promedios (numeros) que reciba arrays como parametro
@@ -132,6 +145,9 @@ console.log(sumarLista([])); // Resultado: 0
 // Luego dentro de esa misma funcion, declaro una variable const que va a ser igual a la funcion anterior sumarLista
 // Y eso va a retornar variable const / entre la cantidad de indices del array
 // Luego coloco las pruebas
+// promedio([]) devolvia NaN porque sumarLista([]) da 0 y
+// numeros.length es 0, produciendo la operacion 0 / 0 (division indefinida).
+// Con el if (numeros.length === 0) se corta a tiempo y se devuelve 0.
 
 function promedio(numeros){
     if(numeros.length === 0){
@@ -141,11 +157,11 @@ function promedio(numeros){
     return sumaTotal / numeros.length;
 }
 
-console.log(promedio([80, 90, 100])); //90
-console.log(promedio([50, 60])); //55
+console.log(promedio([80, 90, 100])); // 90
+console.log(promedio([50, 60])); // 55
 console.log(promedio([])); // 0
 
-//Funcion: contarAprobados(notas)
+// Funcion: contarAprobados(notas)
 // Crear una funcion que reciba como para parametro array
 // La funcion validara que el para metro a introducir no tenga nada y va a retornar un mensaje de que no hay notas que evaluar
 // Si el parametro recibido tiene posiciones/indices entonces procedemos con lo siguiente
@@ -179,9 +195,9 @@ console.log("Estas son las cantidades de aprobado: " + contarAprobados([]));
 // myr parasara a ser el valor del array en la posicion de i, asi hasta recorrer todo el array y dejar en myr el numero mayor
 
 function mayorDeLista(numeros) {
-    if (numeros.length === 0){
-        return "No existe ningun numero que se pueda comparar";
-    }
+    // if (numeros.length === 0){
+    //     return "No existe ningun numero que se pueda comparar";
+    // }
     let myr = numeros[0];
     for(let i = 1; i < numeros.length; i++){
         if(numeros[i] > myr){
