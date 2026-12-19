@@ -155,20 +155,20 @@ console.log(promedio([])); // 0
 // Luego colocamos un return indicando la cantidad de aprobados
 
 function contarAprobados(notas){
-    if(notas.length === 0){
-        return "No hay notas que evaluar";
-    }
+    // if(notas.length === 0){
+    //     return "No hay notas que evaluar";
+    // }
     let contar = 0;
     for(let i = 0; i < notas.length; i++){
         if(notas[i] >= 60){
             contar++;
         }
     }
-    return "Estas son las cantidades de aprobado: " + contar;
+    return contar;
 }
-console.log(contarAprobados([85, 59, 60, 50, 75]));
-console.log(contarAprobados([-5, 50, 40, 85]));
-console.log(contarAprobados([]));
+console.log("Estas son las cantidades de aprobado: " + contarAprobados([85, 59, 60, 50, 75]));
+console.log("Estas son las cantidades de aprobado: " + contarAprobados([-5, 50, 40, 85]));
+console.log("Estas son las cantidades de aprobado: " + contarAprobados([]));
 
 // Funcion: mayorDeLista(numeros)
 // Creo la funcion llamada mayorDeLista(numeros) que reciba como parametro un array
@@ -219,6 +219,31 @@ console.log(existe(usuarios,"ikoonclow"));
 console.log(existe(usuarios,"lpdanie"));
 console.log(existe([], "lpdaniel"));
 
+// creamos la funcion invertir que va llevar como parametro lista, la cual va a ser un arrays
+// Creamos dos validaciones para evitar que la lista venga con un solo valor y evitar que la lista venga vacia indicando un mensaje que esta no puede ser 1 o no puede estar vacia ya que no sera posible invertirla
+// Dentro de la funcion creamos una caja que va a llevar la nueva lista que va a ser la invertida
+// luego creamos una estructura for que va a recorrer el arrays recibido de manera inversa diciendo que i es igual a la cantidad de indices del arrays recibido menos 1
+// Y la condicion sera que mientas i sea mayor o igual o 0 entonces le quite 1
+// entonces dentro del for para capturar ese recorrido vamos haciendo push en la nueva lista segun las posiciones que vaya recorriendo i
+// y al final entonces retorna la nueva lista con los valores invertidos
 
+function invertir(lista){
+    // if(lista.length === 1){
+    //     return "La cantidad de valores debe de ser mas de 1 para poder ser invertido";
+    // }
+    // if(lista.length <= 0){
+    //     return "La lista no puede estar vacia";
+    // }
+    const nuevaLista = [];
+    for(let i = lista.length -1; i >= 0; i--){
+        nuevaLista.push(lista[i]);
+    }
+
+    return nuevaLista;
+}
+
+console.log(invertir([1,2,3,4,5,6,7,8,9,10]));
+console.log(invertir(["a"]));
+console.log(invertir([]));
 
 
