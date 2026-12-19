@@ -188,12 +188,12 @@ function mayorDeLista(numeros) {
             myr = numeros[i];
         }
     }
-    return "El numero mayor es: " + myr;
+    return myr;
 }
 
-console.log(mayorDeLista([20,40,15,50,60,45,70]));
-console.log(mayorDeLista([-5, -2, -9]));
-console.log(mayorDeLista([7]));
+console.log("El numero mayor es: " + mayorDeLista([20,40,15,50,60,45,70]));
+console.log("El numero mayor es: " + mayorDeLista([-5, -2, -9]));
+console.log("El numero mayor es: " + mayorDeLista([7]));
 
 // Funcion: existe(lista, valor)
 // Creo una pequeña variable donde guardare los datos de prueba
