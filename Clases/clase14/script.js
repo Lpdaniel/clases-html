@@ -201,7 +201,7 @@ console.log("El numero mayor es: " + mayorDeLista([7]));
 // Dentro de la funcion creo un for para recorrer todo el array
 // Con la condicion dentro de que si en la posicion i dentro del array es igual al valor(en este caso el valor que buscamos)
 // Entonces la funcion devuelve true
-// Si no es igual entonces devuelve false
+// Si terminó de recorrer todo sin encontrarlo, devuelve false
 
 const usuarios = ["lpdaniel", "ikoonclow", "julio.lachapelle", "pagina2"];
 
