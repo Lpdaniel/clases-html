@@ -1,15 +1,3 @@
-/* 1. Guardar el correo y la contraseña correctas en su caja.
-   2. Crear la funcion que tome como parametro el correo y la contraseña y que valide los siguientes puntos:
-      - Que la contraseña sea de 8 o mas de 8 caracteres.
-      - Que el correo no sea diferente del que esta guardado.
-      - Que la contraseña no sea diferente de la que esta guardada.
-      - Que salga el mensaje de bienvenida si todo esta bien.
-    3. Crear las cajas donde se van a guardar los datos de las etiquetas html (la conexion entre en form y js).
-    4. Crear una funcion al formulario de escucha que al hacer submit o enter este ejecute una funcion.
-    5. crear la funcion que ejecutara al hacer submit que evite que la pagina recargue, valide el correo y la contraseña ingresada.
-       y que muestre el mensaje de resultado dependiendo de lo que salga.
-*/
-
 /*
   --- INVESTIGACIÓN SOBRE NOVALIDATE ---
   ¿Qué hace?

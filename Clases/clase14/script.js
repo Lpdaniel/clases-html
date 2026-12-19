@@ -163,7 +163,7 @@ console.log(promedio([])); // 0
 
 // Funcion: contarAprobados(notas)
 // Crear una funcion que reciba como para parametro array
-// La funcion validara que el para metro a introducir no tenga nada y va a retornar un mensaje de que no hay notas que evaluar
+// La funcion validara que el para metro a introducir no tenga nada y va a retornar 0
 // Si el parametro recibido tiene posiciones/indices entonces procedemos con lo siguiente
 // Creamos una variable/caja vacia con 0 dentro
 // Realizamos un for para recorrer todo el arrays recibido y indicamos que mientras el array en la posicion la variable declarada en el for sea >= de 60
@@ -171,9 +171,6 @@ console.log(promedio([])); // 0
 // Luego colocamos un return indicando la cantidad de aprobados
 
 function contarAprobados(notas){
-    // if(notas.length === 0){
-    //     return "No hay notas que evaluar";
-    // }
     let contar = 0;
     for(let i = 0; i < notas.length; i++){
         if(notas[i] >= 60){
@@ -188,16 +185,12 @@ console.log("Estas son las cantidades de aprobado: " + contarAprobados([]));
 
 // Funcion: mayorDeLista(numeros)
 // Creo la funcion llamada mayorDeLista(numeros) que reciba como parametro un array
-// le pongo la condicion de que el array recibido no puede ser 0
 // luego creo una caja la cual va a contener la primera posicion del array
 // luego creo un for que va a recorrer todo el array, empezando por 1, empieza por 1 porque ya la caja vacia tiene el valor 0
 // Luego dentor creamos la condicion de que si el array en la posicion de la variable i es mayor a la variable myr entonces
 // myr parasara a ser el valor del array en la posicion de i, asi hasta recorrer todo el array y dejar en myr el numero mayor
 
 function mayorDeLista(numeros) {
-    // if (numeros.length === 0){
-    //     return "No existe ningun numero que se pueda comparar";
-    // }
     let myr = numeros[0];
     for(let i = 1; i < numeros.length; i++){
         if(numeros[i] > myr){
@@ -236,7 +229,6 @@ console.log(existe(usuarios,"lpdanie"));
 console.log(existe([], "lpdaniel"));
 
 // creamos la funcion invertir que va llevar como parametro lista, la cual va a ser un arrays
-// Creamos dos validaciones para evitar que la lista venga con un solo valor y evitar que la lista venga vacia indicando un mensaje que esta no puede ser 1 o no puede estar vacia ya que no sera posible invertirla
 // Dentro de la funcion creamos una caja que va a llevar la nueva lista que va a ser la invertida
 // luego creamos una estructura for que va a recorrer el arrays recibido de manera inversa diciendo que i es igual a la cantidad de indices del arrays recibido menos 1
 // Y la condicion sera que mientas i sea mayor o igual o 0 entonces le quite 1
@@ -244,12 +236,6 @@ console.log(existe([], "lpdaniel"));
 // y al final entonces retorna la nueva lista con los valores invertidos
 
 function invertir(lista){
-    // if(lista.length === 1){
-    //     return "La cantidad de valores debe de ser mas de 1 para poder ser invertido";
-    // }
-    // if(lista.length <= 0){
-    //     return "La lista no puede estar vacia";
-    // }
     const nuevaLista = [];
     for(let i = lista.length -1; i >= 0; i--){
         nuevaLista.push(lista[i]);
