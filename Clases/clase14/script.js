@@ -203,6 +203,9 @@ function mayorDeLista(numeros) {
 console.log("El numero mayor es: " + mayorDeLista([20,40,15,50,60,45,70]));
 console.log("El numero mayor es: " + mayorDeLista([-5, -2, -9]));
 console.log("El numero mayor es: " + mayorDeLista([7]));
+// Con [], devuelve undefined porque numeros[0] no existe (longitud 0)
+// y la condicion del for (1 < 0) es falsa desde el inicio, asi que no entra al bucle.
+console.log("El numero mayor es: " + mayorDeLista([]));
 
 // Funcion: existe(lista, valor)
 // Creo una pequeña variable donde guardare los datos de prueba
@@ -234,6 +237,12 @@ console.log(existe([], "lpdaniel"));
 // Y la condicion sera que mientas i sea mayor o igual o 0 entonces le quite 1
 // entonces dentro del for para capturar ese recorrido vamos haciendo push en la nueva lista segun las posiciones que vaya recorriendo i
 // y al final entonces retorna la nueva lista con los valores invertidos
+/* Prueba de escritorio de invertir:
+   - invertir([]): length = 0 -> i = -1. Como -1 >= 0 es false, no entra al bucle
+     y devuelve []. No requiere validacion extra para arreglos vacios.
+   - invertir(["a"]): length = 1 -> i = 0. 0 >= 0 es true -> push("a") ->
+     nuevaLista = ["a"]. Luego i-- queda en -1 (false) y devuelve ["a"]. 
+*/
 
 function invertir(lista){
     const nuevaLista = [];
