@@ -8,7 +8,7 @@
 </head>
 <body>
     <!--Tarjeta de login-->
-    <main class="trj-login">
+    <section class="trj-login">
         <header class="logo">
             <p class="logazo">IKOON</p>
             <h1>Iniciar sesión</h1>
@@ -42,10 +42,10 @@
         </form>
         
         <p id="mensaje"></p>
-    </main>
+    </section>
 
     <!--Tarjeta de Registro-->
-    <main class="trj-register oculto">
+    <section class="trj-register oculto">
         <header>
             <p class="logazo">IKOON</p>
             <h1>Registrarse</h1>
@@ -64,15 +64,13 @@
             </div>
             
             <div class="cmp">
-                <label for="contrasena">Contraseña:</label>
+                <label for="contrasena-reg">Contraseña:</label>
                 <input type="password" id="contrasena-reg" name="contrasena-reg" placeholder="ingresa tu contraseña" required>
-                <p id="contrador-contrasena" class="oculto"></p>
             </div>
             
             <div class="cmp">
-                <label for="contrasena2">Contraseña:</label>
+                <label for="contrasena-reg2">Confirmar contraseña:</label>
                 <input type="password" id="contrasena-reg2" name="contrasena-reg2" placeholder="confirma tu contraseña" required>
-                <p id="contador-contrasena2" class="oculto"></p>
             </div>
             
             <div class="btn">
@@ -84,7 +82,7 @@
         
         <p id="mensaje-Register"></p>
     
-    </main>
+    </section>
     
     <script src="script.js"></script>
 </body>

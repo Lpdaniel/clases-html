@@ -2,7 +2,7 @@
 // Creamos una "base de datos" que es un array con objetos dentro
 
 const usuarios = [
-    {correo: "lpdaniel@gmail.com", contrasena: "ikoon2026", nombre: "julio"},
+    {correo: "lpdaniel@gmail.com", contrasena: "ikoon2026", nombre: "Julio"},
     {correo: "maria@gmail.com", contrasena: "maria12345", nombre: "María"},
     {correo: "pedro@gmail.com", contrasena: "pedro2026", nombre: "Pedro"},
     {correo: "julio@gmail.com", contrasena: "daniel123", nombre: "Daniel"},
@@ -24,7 +24,7 @@ function buscarUsuario(correo){
         }
     }
     return null;
-};
+}
 
 // Funcion validarLogin
 // Creamos una funcion llamada validarLogin que valida lo siguiente:
@@ -39,56 +39,56 @@ function buscarUsuario(correo){
 function validarLogin(correo,contrasena){
     if(contrasena.length < minimo){
         return "La contraseña debe de contener 8 o mas caracteres";
-    };
+    }
     
     const usuario = buscarUsuario(correo);
 
     if(usuario === null){
         return "Correo invalido";
-    };
+    }
 
     if(contrasena === usuario.contrasena){
         return prefijoExito + usuario.nombre + "!";
     }else{
         return "Contraseña incorrecta";
-    };
-};
+    }
+}
 
 // Conexion entre hmtl y js, creamos variables que hacen la conexion para que se puedan extraer los valores de los elementos que estan en HTML
 
 // Formulario Login
-const formLogin = document.querySelector(".trj-login");
+const tarjetaLogin = document.querySelector(".trj-login");
 const formularioLogin = document.getElementById("formLogin");
 const inputCorreo = document.getElementById("correo");
 const inputClave = document.getElementById("contrasena");
-const inputRegister = document.getElementById("linkRegister");
+const linkRegister = document.getElementById("linkRegister");
 const contadorDeCaracter = document.getElementById("contador-contrasena");
 const mensaje = document.getElementById("mensaje");
 
 // Formulario Registro
-const formRegister = document.querySelector(".trj-register");
+const tarjetaRegister = document.querySelector(".trj-register");
 const formularioRegister = document.getElementById("formRegister");
 const inputNombre = document.getElementById("nombre-reg");
 const inputCorreoReg = document.getElementById("correo-reg");
 const inputContrasenaReg = document.getElementById("contrasena-reg");
 const inputConfirmacion = document.getElementById("contrasena-reg2");
-const inputLogin = document.getElementById("linkLogin");
+const linkLogin = document.getElementById("linkLogin");
 const mensajeRegister = document.getElementById("mensaje-Register");
 
 // Sistema de navegancion entre el login y registro
 // Al hacer clic en los enlaces prevenimos el salto con preventDefault(), alternamos la clase "oculto" entre tarjetas y limpiamos los mensajes anteriores
 
-inputRegister.addEventListener("click", (evento) => {
+linkRegister.addEventListener("click", (evento) => {
     evento.preventDefault();
-    formLogin.classList.add("oculto");
-    formRegister.classList.remove("oculto");
+    tarjetaLogin.classList.add("oculto");
+    tarjetaRegister.classList.remove("oculto");
     mensaje.textContent = "";
 });
 
-inputLogin.addEventListener("click", (evento) => {
+linkLogin.addEventListener("click", (evento) => {
     evento.preventDefault();
-    formRegister.classList.add("oculto");
-    formLogin.classList.remove("oculto");
+    tarjetaRegister.classList.add("oculto");
+    tarjetaLogin.classList.remove("oculto");
     mensajeRegister.textContent = "";
 });
 
@@ -158,31 +158,38 @@ inputClave.addEventListener("input", () => {
 function validarRegister(nombre, correo, contrasena, confirmacion){
     if(nombre.trim() === ""){
         return "El campo nombre no puede estar vacio";
-    };
+    }
     if(correo.trim() === ""){
         return "El campo correo no puede estar vacio";
-    };
+    }
+
+    // Pongo esta validacion aca porque se supone que luego de validar que el campo no esta vacio deberia de validar que cumpla con los parametros antes
+    // de pasar a validar los demas campos que siguen
+
+    if(!correo.includes("@")){
+        return "El correo debe contener un @"
+    }
     if(contrasena === ""){
         return "El campo contrasena no puede estar vacio";
-    };
+    }
     if(confirmacion === ""){
         return "Debe volver a ingresar una contrasena no puede estar vacio";
-    };
+    }
     if(contrasena.length < minimo){
         return "La contrasena debe contener 8 o mas de 8 caracteres";
-    };
+    }
     if(confirmacion !== contrasena){
         return "La contrasena debe de ser la misma insertada anteriormente";
-    };
+    }
 
     const correoUsuario = buscarUsuario(correo);
 
     if(correoUsuario !== null){
         return "Este correo ya esta registrado, intenta con otro";
-    };
+    }
 
     return prefijoExito + nombre.trim() + "!";
-};
+}
 
 // Evento con funcion al formularioRegister
 // Creamos un evento que se ejecute al hacer submit en el formulario formularioRegister
@@ -223,6 +230,6 @@ formularioRegister.addEventListener("submit", function(evento){
     }else{
         mensajeRegister.classList.remove("exito");
         mensajeRegister.classList.add("error");
-    };
+    }
 });
 

@@ -30,42 +30,49 @@ const estudiantes = [
     {nombre: "maria", nota: 69},
 ];
 
-// 1. Creo una función que recibe un array de estudiantes
+// ¿Por qué no servía la función sumarLista de la clase 14 tal como estaba?
+// Porque antes recibía un array de números sueltos ([84, 46...]), pero ahora cada elemento lista[i]
+// es un objeto/ficha completo ({nombre, nota}). Si sumaba lista[i] directo sin entrar a .nota,
+// JavaScript intentaba sumar un número con un objeto y devolvía texto concatenado o NaN.
+// Por eso la renombré a sumarNotas(lista) y accedo a lista[i].nota.
+//
+// 1. Creo una función que recibe un array de estudiantes (lista)
 // 2. Creo una variable acumuladora iniciada en 0
 // 3. Uso un bucle "for" para recorrer cada posición del array
 // 4. En cada vuelta, sumo la propiedad .nota del estudiante actual a la variable suma
 // 5. Al terminar el bucle, devuelvo el total acumulado
-function sumarLista(numeros) {
+
+function sumarNotas(lista) {
     let suma = 0;
-    for(let i = 0; i < numeros.length; i++){
-        suma = suma + numeros[i].nota;
+    for(let i = 0; i < lista.length; i++){
+        suma = suma + lista[i].nota;
     }
     return suma;
 }
 
-console.log(sumarLista(estudiantes)); // 304
+console.log(sumarNotas(estudiantes)); // 304
 
 
 // 1. Creo la función promedioClase que recibe un array como parámetro
 // 2. Valido si el array llega vacío; si es así, retorno 0 para evitar dividir entre 0
-// 3. Guardo en una constante el total obtenido al llamar a la función sumarLista (304)
+// 3. Guardo en una constante el total obtenido al llamar a la función sumarNotas (304)
 // 4. Divido esa suma total entre la cantidad de estudiantes (304 / 4 = 76) y retorno el resultado
+
 function promedioClase(lista){
     if(lista.length === 0){
         return 0;
     }
-    const sumaTotal = sumarLista(lista);
+    const sumaTotal = sumarNotas(lista);
     return sumaTotal / lista.length;
 }
 
 console.log(promedioClase(estudiantes)); // 76
-
+console.log(promedioClase([])); // 0 (prueba del return 0 con lista vacía)
 
 // 1. Creo la función buscarEstudiante que recibe dos parámetros: el array y el nombre a buscar
 // 2. Recorro el array elemento por elemento con un bucle "for"
 // 3. Con una condición "if", comparo si la propiedad .nombre del objeto actual coincide con el nombre buscado
 // 4. Si coincide, retorno el objeto completo y detengo la función
-//    (Nota: se puede usar .trim() y .toLowerCase() en ambos lados para ignorar espacios y mayúsculas)
 // 5. Si el bucle termina sin encontrar coincidencias, retorno null
 function buscarEstudiante(lista, nombre){
     for(let i = 0; i < lista.length; i++){
@@ -77,7 +84,7 @@ function buscarEstudiante(lista, nombre){
 }
 
 console.log(buscarEstudiante(estudiantes, "maria")); // { nombre: 'maria', nota: 69 }
-
+console.log(buscarEstudiante(estudiantes, "ana")); // null (prueba del return null cuando no existe)
 
 // 1. Creo la función mejorEstudiante que recibe un array de objetos
 // 2. Valido si el array está vacío; si lo está, retorno null
@@ -102,20 +109,16 @@ function mejorEstudiante(lista){
 }
 
 console.log(mejorEstudiante(estudiantes)); // { nombre: 'fernando', nota: 98 }
+console.log(mejorEstudiante([])); // null (prueba del return null con lista vacía)
 
 
 // 1. Creo la función aprobados que recibe el array de estudiantes
-// 2. Valido si el array viene vacío; de ser así, retorno un array vacío []
-// 3. Creo un array vacío (listaAprobados) para ir guardando a quienes pasen
-// 4. Recorro toda la lista con un bucle "for"
-// 5. Con un "if", verifico si la .nota es mayor o igual a 60; si cumple, agrego el objeto con .push()
-// 6. Al finalizar el bucle, retorno el nuevo array con los estudiantes aprobados
+// 2. Creo un array vacío constante (listaAprobados) para ir guardando a quienes pasen
+// 3. Recorro toda la lista con un bucle "for" (si viene vacía, el bucle no da vueltas y devuelve [] solo)
+// 4. Con un "if", verifico si la .nota es mayor o igual a 60; si cumple, agrego el objeto con .push()
+// 5. Al finalizar el bucle, retorno el nuevo array con los estudiantes aprobados
 function aprobados(lista){
-    if(lista.length === 0){
-        return [];
-    }
-
-    let listaAprobados = [];
+    const listaAprobados = [];
     
     for(let i = 0; i < lista.length; i++){
         if(lista[i].nota >= 60){
@@ -126,3 +129,4 @@ function aprobados(lista){
 }
 
 console.log(aprobados(estudiantes)); // Array con 3 objetos (julio, fernando, maria)
+console.log(aprobados([])); // [] (prueba con lista vacía sin necesidad de if)
