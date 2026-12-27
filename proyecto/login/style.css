@@ -23,7 +23,7 @@ h1 {
     text-align: center;
 }
 
-.trj {
+.trj-login, .trj-register {
     width: 100%;
     max-width: 400px;
     padding: 2rem;
