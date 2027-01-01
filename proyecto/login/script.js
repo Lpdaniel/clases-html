@@ -10,7 +10,7 @@ const usuariosIniciales = [
 
 // Creamos una variable con un mensaje fijo en caso de exito y una variable con el minimo de caracteres de la contrasena
 
-const prefijoExito = "¡Bienvenido(a)(a), ";
+const prefijoExito = "¡Bienvenido(a), ";
 const minimo = 8;
 
 // Funcion cargarUsuarios()
