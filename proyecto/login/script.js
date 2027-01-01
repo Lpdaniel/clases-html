@@ -1,26 +1,52 @@
 // Parte C: login + registro
-// Creamos una "base de datos" que es un array con objetos dentro
+// Creamos una "base de datos" que es un array con objetos dentro, esta va a funcionar siempre que no se encuentre ningun usuario en el localstorage
 
-const usuarios = [
+const usuariosIniciales = [
     {correo: "lpdaniel@gmail.com", contrasena: "ikoon2026", nombre: "Julio"},
     {correo: "maria@gmail.com", contrasena: "maria12345", nombre: "María"},
     {correo: "pedro@gmail.com", contrasena: "pedro2026", nombre: "Pedro"},
     {correo: "julio@gmail.com", contrasena: "daniel123", nombre: "Daniel"},
 ];
 
-// Creamos una variable con un mensaje fijjo en caso de extio y un variable con el minimo de caracteres de la contrasena
+// Creamos una variable con un mensaje fijo en caso de exito y una variable con el minimo de caracteres de la contrasena
 
 const prefijoExito = "¡Bienvenido, ";
 const minimo = 8;
 
+// Funcion cargarUsuarios()
+// Funcion para extraer los usuarios que estan registrados en la memoria del localstorage y poder validar para entrar al sistema o a la hora de crear un nuevo usuario
+// Creamos la funcion cargarUsuarios que nos va a traer los usuarios que tenemos en el localStorage
+// Dentro creamos una constante que guarda lo que hay en localStorage bajo la clave "usuarios"
+// Si es null (todavia no hay nada guardado), devolvemos una copia de usuariosIniciales con [...usuariosIniciales] para no dañar el arreglo original en memoria
+// Si ya hay algo guardado, lo desempaquetamos con JSON.parse() para volver a tenerlo como array
+
+function cargarUsuarios(){
+    const guardados = localStorage.getItem("usuarios");
+    if(guardados === null){
+        // Si usáramos return usuariosIniciales, estaríamos manipulando el arreglo original al hacer push.
+        // Con esto creamos una copia del arreglo de respaldo para que el original no se vea alterado.
+        return [...usuariosIniciales];
+    }
+    return JSON.parse(guardados);
+}
+
+// Creamos esta constante que va a contener el resultado de la funcion cargarUsuarios, o sea el array activo de usuarios con el que vamos a trabajar
+const usuariosRegistrados = cargarUsuarios();
+
+// Funcion guardarUsuarios()
+// Toma el array usuariosRegistrados (con los usuarios cargados mas los nuevos que se hayan agregado), lo empaqueta a texto con JSON.stringify() y lo guarda en localStorage para que no se pierda al recargar
+function guardarUsuarios(){
+    localStorage.setItem("usuarios", JSON.stringify(usuariosRegistrados));
+}
+
 // Funcion buscarUsuario
-// Creamos una funcion llamada buscarUsuarios que toma el correo ingresado por el usuario, le quita los espacios con .trim() y valida si existe en la base de datos
+// Creamos una funcion llamada buscarUsuario que toma el correo ingresado por el usuario, le quita los espacios con .trim(), lo pasa a minusculas con .toLowerCase() y valida si existe en la base de datos
 // Si existe lo devuelve y sino entonces devuelve null
 
 function buscarUsuario(correo){
-    for(let i = 0; i < usuarios.length; i++){
-        if(correo.trim().toLowerCase() === usuarios[i].correo.trim().toLowerCase()){
-            return usuarios[i];
+    for(let i = 0; i < usuariosRegistrados.length; i++){
+        if(correo.trim().toLowerCase() === usuariosRegistrados[i].correo.trim().toLowerCase()){
+            return usuariosRegistrados[i];
         }
     }
     return null;
@@ -33,14 +59,14 @@ function buscarUsuario(correo){
 // Si es mayor entonces sigue con lo siguiente:
 // Creamos una variable que guarda el valor del resultado de la funcion creada anteriormente llamada buscarUsuario
 // Luego validamos que el correo ingresado existe, sino existe entonces muestra un mensaje y si existe entonces pasa al siguiente paso
-// Validando si la contrasena es igual al contrasena que pertenece a ese usuario, si es asi entonces devuelve el mensaje de exito con el nombre de ese usuario
+// Validando si la contrasena es igual a la contrasena que pertenece a ese usuario, si es asi entonces devuelve el mensaje de exito con el nombre de ese usuario
 // Sino es asi entonces devuelve un mensaje indicando el error
 
-function validarLogin(correo,contrasena){
+function validarLogin(correo, contrasena){
     if(contrasena.length < minimo){
         return "La contraseña debe de contener 8 o mas caracteres";
     }
-    
+
     const usuario = buscarUsuario(correo);
 
     if(usuario === null){
@@ -54,7 +80,7 @@ function validarLogin(correo,contrasena){
     }
 }
 
-// Conexion entre hmtl y js, creamos variables que hacen la conexion para que se puedan extraer los valores de los elementos que estan en HTML
+// Conexion entre html y js, creamos variables que hacen la conexion para que se puedan extraer los valores de los elementos que estan en HTML
 
 // Formulario Login
 const tarjetaLogin = document.querySelector(".trj-login");
@@ -64,6 +90,8 @@ const inputClave = document.getElementById("contrasena");
 const linkRegister = document.getElementById("linkRegister");
 const contadorDeCaracter = document.getElementById("contador-contrasena");
 const mensaje = document.getElementById("mensaje");
+// Conectamos el checkbox de "Remember me" usando su id en el HTML para poder leer su propiedad .checked (que es booleana: true o false)
+const checkRemember = document.getElementById("remembermy");
 
 // Formulario Registro
 const tarjetaRegister = document.querySelector(".trj-register");
@@ -75,7 +103,17 @@ const inputConfirmacion = document.getElementById("contrasena-reg2");
 const linkLogin = document.getElementById("linkLogin");
 const mensajeRegister = document.getElementById("mensaje-Register");
 
-// Sistema de navegancion entre el login y registro
+// Autocompletar "Remember me" al cargar la pagina
+// Buscamos si en localStorage hay una clave "sesion" guardada de un inicio de sesion anterior
+// Si no es null (o sea que si hay un correo guardado), lo ponemos de una vez en el input del correo y marcamos el checkbox en true
+const correoGuardado = localStorage.getItem("sesion");
+
+if(correoGuardado !== null){
+    inputCorreo.value = correoGuardado;
+    checkRemember.checked = true;
+}
+
+// Sistema de navegacion entre el login y registro
 // Al hacer clic en los enlaces prevenimos el salto con preventDefault(), alternamos la clase "oculto" entre tarjetas y limpiamos los mensajes anteriores
 
 linkRegister.addEventListener("click", (evento) => {
@@ -98,6 +136,7 @@ linkLogin.addEventListener("click", (evento) => {
 // Luego creamos dos cajas que van a ser igual al valor que contengan los input correo y contraseña
 // Luego creamos otra caja que va a contener el resultado de la funcion validarLogin con los valores recibidos de los input
 // Luego mostramos el resultado en pantalla y validamos que dependiendo del resultado obtenido entonces tendra un color diferente (verde o rojo)
+// Si el login salio bien, revisamos si el checkbox "Remember me" esta marcado: si lo esta, guardamos el correo limpio en "sesion"; si no, borramos "sesion" con removeItem
 
 formularioLogin.addEventListener("submit", function(evento){
     evento.preventDefault();
@@ -112,6 +151,12 @@ formularioLogin.addEventListener("submit", function(evento){
     if(resultado.startsWith(prefijoExito)){
         mensaje.classList.remove("error");
         mensaje.classList.add("exito");
+
+        if(checkRemember.checked === true){
+            localStorage.setItem("sesion", correoIngresado.trim().toLowerCase());
+        }else{
+            localStorage.removeItem("sesion");
+        }
     }else{
         mensaje.classList.remove("exito");
         mensaje.classList.add("error");
@@ -148,7 +193,7 @@ inputClave.addEventListener("input", () => {
 // Creamos una funcion que se llame validarRegister que acepte los parametros nombre, correo, contrasena, confirmacion
 // Porque escogi este orden?: Basicamente porque primero debemos de validar lo que se pueda en el front-end antes de hacerle consultas al back-end
 // - Primero tenemos que validar que los campos no esten vacios antes de empezar a hacer consultar mas especificas
-// - Segundo debemos de validar que los campos cumplan con los parametros  antes de hacer validaciones que requerian ver la base de datos
+// - Segundo debemos de validar que los campos cumplan con los parametros antes de hacer validaciones que requerian ver la base de datos
 // Entonces creamos las validaciones para validar que los campos no esten vacios con sus respectivos mensajes indicando que campo y que no debe estar vacio
 // Creamos la validacion de que la contrasena no puede ser menor a 8 caracteres
 // Creamos la validacion de que la contrasena en confirmacion sea igual a la contrasena ingresada anteriormente
@@ -193,19 +238,17 @@ function validarRegister(nombre, correo, contrasena, confirmacion){
 
 // Evento con funcion al formularioRegister
 // Creamos un evento que se ejecute al hacer submit en el formulario formularioRegister
-// Le notificamos al navegar que nos encargaremos de realizar las validaciones y que no recargue la pagina con preventDefault()
-// Creamos las variables donde vamos a guardar el valor que el usuario ingreso gracias a la conexiones realizadas anteriormente
-// luego creamos la variable que guardara el resultado de la funcion validarRegister con los valores ingresados por el usuario
+// Le notificamos al navegador que nos encargaremos de realizar las validaciones y que no recargue la pagina con preventDefault()
+// Creamos las variables donde vamos a guardar el valor que el usuario ingreso gracias a las conexiones realizadas anteriormente
+// Luego creamos la variable que guardara el resultado de la funcion validarRegister con los valores ingresados por el usuario
 // Luego modificamos la variable de mensajeRegister para que de el valor de la variable resultado
-// Luego validamos si el resultado empieza con el prefijoExito en caso de que todo saliera bien y enviamos el nuevo objeto de usuario (con nombre y correo limpios con .trim()) a la base de datos con .push() para que quede registrado
+// Luego validamos si el resultado empieza con el prefijoExito en caso de que todo saliera bien, metemos el usuario nuevo con .push() en usuariosRegistrados y llamamos a guardarUsuarios() para que quede guardado en localStorage aunque refresque la pagina
 // Y le cambiamos el color al mensaje a verde y reiniciamos el formulario
 // En caso de que no este correcto entonces el resultado se pondra en rojo
-// Si registro un usuario y luego trato de logearme con el ahi mismo sin refrescar la pagina entonces me dara positivo porque la memoria todavia tiene el valor nuevo ingresado
-// Pero si refresco la pagina entonces el valor va a desaparecer y al hacer login validara los valores que tengo fijos en mi base de datos
 
 // Explicacion del trim() y del toLowerCase()
 // El trim() lo que hace es que quita los espacios sobrantes que se encuentran delante o detras, pero deja intacto los espacios que estan en el medio
-// El toLowerCase() lo que hace es que pasa cualquier texto que este en mayuscula a miniscula
+// El toLowerCase() lo que hace es que pasa cualquier texto que este en mayuscula a minuscula
 
 formularioRegister.addEventListener("submit", function(evento){
     evento.preventDefault();
@@ -218,12 +261,14 @@ formularioRegister.addEventListener("submit", function(evento){
     const resultado = validarRegister(nombreIngresado, correoIngresado, contrasenaIngresadaReg, confirmacionIngresada);
 
     mensajeRegister.textContent = resultado;
+
     if(resultado.startsWith(prefijoExito)){
-        usuarios.push({
+        usuariosRegistrados.push({
             nombre: nombreIngresado.trim(),
             correo: correoIngresado.trim().toLowerCase(),
             contrasena: contrasenaIngresadaReg
         });
+        guardarUsuarios();
         mensajeRegister.classList.remove("error");
         mensajeRegister.classList.add("exito");
         formularioRegister.reset();
@@ -233,3 +278,20 @@ formularioRegister.addEventListener("submit", function(evento){
     }
 });
 
+/* Comentarios de la clase:
+
+DevTools -> Application -> Local Storage (http://127.0.0.1:5500):
+En la clave "usuarios" veo un texto en formato JSON (un arreglo de objetos convertido a string).
+Estan los 4 usuarios iniciales y en la posicion 4 sale el usuario nuevo que registre (hillary@gmail.com).
+Y tambien luego de la implementacion remeberme entonces veo una nueva clave de sesion con el correo que decidi recordar por ultima vez
+
+Por que esto no seria seguro en una web real:
+Porque todo queda del lado del navegador del cliente y las contraseñas estan en texto plano sin cifrar. Cualquiera que abra DevTools puede ver, editar o borrar lo que hay ahi, y si hay un script malicioso (XSS) 
+podria robarlo. En una web real eso se maneja en un servidor con base de datos y contraseñas hasheadas.
+
+Trampa 1 (usuarios.push is not a function):
+Si por error no convierto lo que viene de localStorage con JSON.parse(), me queda como string y al hacer .push() revienta porque un string no tiene ese metodo.
+
+Trampa 2 (5to usuario en usuariosIniciales):
+Si ya existe "usuarios" en localStorage y agrego un 5to usuario a usuariosIniciales, al recargar no va a entrar porque cargarUsuarios() se va por la rama de JSON.parse(guardados). Mientras desarrollo lo arreglo borrando "usuarios" en DevTools o corriendo localStorage.removeItem("usuarios") y recargando.
+*/
