@@ -23,6 +23,8 @@ const minimo = 8;
 function cargarUsuarios(){
     const guardados = localStorage.getItem("usuarios");
     if(guardados === null){
+        // Si usáramos return usuariosIniciales, estaríamos manipulando el arreglo original al hacer push.
+        // Con esto creamos una copia del arreglo de respaldo para que el original no se vea alterado.
         return [...usuariosIniciales];
     }
     return JSON.parse(guardados);

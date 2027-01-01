@@ -16,7 +16,7 @@ console.log(JSON.parse(texto).nivel + 1); //4 <-- number
 
 // Parte B: Contador de visitas
 // Primero vamos a hacer la conexion entre el boton de reiniciar (btn-reiniciar) y el espacio donde vamos a mostrar el contador
-// Creamos una funcion mostrarVisitas(numero) para no repetir el texto: si numero es menor o igual a 1 usa "vez", si no usa "veces"
+// Creamos una funcion mostrarVisitas(numero) para no repetir el texto: si el numero es igual a 1 entonces dira vez y sino entonces solo veces ya que 0 se utiliza con veces tambien
 // Segundo vamos a crear una caja que va a guardar el valor en formato number que se encuentra en el localstorage y vamos a poner dos opciones: si el valor del localstorage es falsy entonces toma el de la derecha o es 0
 // Luego de eso le incrementamos 1 a la variable creada
 // Guardamos el valor nuevo en el localstorage
@@ -41,11 +41,13 @@ const btnReiniciar = document.getElementById("btn-reiniciar");
 const mensajeContador = document.getElementById("mensaje");
 
 function mostrarVisitas (numero){
-    if(numero <= 1){
-        mensajeContador.textContent = "Has visitado esta pagina " + numero + " vez";
-        return;
+    let palabra = " veces"
+
+    if(numero === 1){
+        palabra = " vez";
     }
-    mensajeContador.textContent = "Has visitado esta pagina " + numero + " veces"
+    
+    mensajeContador.textContent = "Has visitado esta pagina " + numero + palabra;
 }
 
 let visitas = Number(localStorage.getItem("visitas")) || 0;
