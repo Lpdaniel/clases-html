@@ -41,7 +41,7 @@ const btnReiniciar = document.getElementById("btn-reiniciar");
 const mensajeContador = document.getElementById("mensaje");
 
 function mostrarVisitas (numero){
-    let palabra = " veces"
+    let palabra = " veces";
 
     if(numero === 1){
         palabra = " vez";
