@@ -317,7 +317,7 @@ Porque tanto validarLogin como validarRegister dependen de buscarUsuario (y si m
 
 /*
 Paso 3 - Resultados de pruebas (Parte C):
-1. Login con usuario existente y contraseña correcta (lpdaniel@gmail.com / ikoon2026) -> "¡Bienvenido, Julio!" (verde).
+1. Login con usuario existente y contraseña correcta (lpdaniel@gmail.com / ikoon2026) -> "¡Bienvenido(a), Julio!" (verde).
 2. Login con correo que no existe (nadie@gmail.com) -> "Correo invalido" (rojo).
 3. Login con correo en MAYÚSCULAS (LPDANIEL@GMAIL.COM) -> "¡Bienvenido, Julio!" (verde).
 4. Login con espacios delante o detrás ("  lpdaniel@gmail.com  ") -> "¡Bienvenido, Julio!" (verde).

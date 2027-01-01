@@ -83,9 +83,9 @@ function existe(lista, valor){
     return lista.some((e) => e === valor);
 }
 
-console.log(existe(usuarios, "lpdaniel"));
-console.log(existe(usuarios, "ambar"));
-console.log(existe([], "ambar"));
+console.log(existe(usuarios, "lpdaniel"));// true
+console.log(existe(usuarios, "ambar"));// false
+console.log(existe([], "ambar"));// false
 
 // Explicación .some(): devuelve true o false; nunca devuelve un elemento del arreglo.
 // En el caso de .find(): no siempre devuelve un objeto; devuelve el elemento tal cual esté en el arreglo
