@@ -10,7 +10,7 @@ const usuariosIniciales = [
 
 // Creamos una variable con un mensaje fijo en caso de exito y una variable con el minimo de caracteres de la contrasena
 
-const prefijoExito = "¡Bienvenido(a), ";
+const prefijoExito = "¡Bienvenido(a)(a), ";
 const minimo = 8;
 
 // Funcion cargarUsuarios()
@@ -319,9 +319,9 @@ Porque tanto validarLogin como validarRegister dependen de buscarUsuario (y si m
 Paso 3 - Resultados de pruebas (Parte C):
 1. Login con usuario existente y contraseña correcta (lpdaniel@gmail.com / ikoon2026) -> "¡Bienvenido(a), Julio!" (verde).
 2. Login con correo que no existe (nadie@gmail.com) -> "Correo invalido" (rojo).
-3. Login con correo en MAYÚSCULAS (LPDANIEL@GMAIL.COM) -> "¡Bienvenido, Julio!" (verde).
-4. Login con espacios delante o detrás ("  lpdaniel@gmail.com  ") -> "¡Bienvenido, Julio!" (verde).
+3. Login con correo en MAYÚSCULAS (LPDANIEL@GMAIL.COM) -> "¡Bienvenido(a), Julio!" (verde).
+4. Login con espacios delante o detrás ("  lpdaniel@gmail.com  ") -> "¡Bienvenido(a), Julio!" (verde).
 5. Login con contraseña incorrecta -> "Contraseña incorrecta" (rojo).
 6. Registro con correo ya existente -> "Este correo ya esta registrado, intenta con otro" (rojo).
-7. Registro con correo nuevo -> recargar página -> login con él -> "¡Bienvenido, <Nombre>!" (verde; persistido en localStorage["usuarios"]).
+7. Registro con correo nuevo -> recargar página -> login con él -> "¡Bienvenido(a), <Nombre>!" (verde; persistido en localStorage["usuarios"]).
 */
