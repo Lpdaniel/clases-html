@@ -10,7 +10,7 @@ const usuariosIniciales = [
 
 // Creamos una variable con un mensaje fijo en caso de exito y una variable con el minimo de caracteres de la contrasena
 
-const prefijoExito = "¡Bienvenido, ";
+const prefijoExito = "¡Bienvenido(a), ";
 const minimo = 8;
 
 // Funcion cargarUsuarios()
@@ -40,16 +40,15 @@ function guardarUsuarios(){
 }
 
 // Funcion buscarUsuario
-// Creamos una funcion llamada buscarUsuario que toma el correo ingresado por el usuario, le quita los espacios con .trim(), lo pasa a minusculas con .toLowerCase() y valida si existe en la base de datos
-// Si existe lo devuelve y sino entonces devuelve null
-
+// Limpia el correo recibido (sin espacios extremos y en minúsculas) y usa .find() sobre usuariosRegistrados
+// pasándole un callback que compara cada usuario (u) con el correo limpio. Si no hay coincidencia, .find()
+// devuelve undefined y el operador || null lo convierte en null.
 function buscarUsuario(correo){
-    for(let i = 0; i < usuariosRegistrados.length; i++){
-        if(correo.trim().toLowerCase() === usuariosRegistrados[i].correo.trim().toLowerCase()){
-            return usuariosRegistrados[i];
-        }
-    }
-    return null;
+    const correoLimpio = correo.trim().toLowerCase();
+    const usuarioEncontrado = usuariosRegistrados.find((u) => {
+        return u.correo.trim().toLowerCase() === correoLimpio;
+    });
+    return usuarioEncontrado || null;
 }
 
 // Funcion validarLogin
@@ -294,4 +293,35 @@ Si por error no convierto lo que viene de localStorage con JSON.parse(), me qued
 
 Trampa 2 (5to usuario en usuariosIniciales):
 Si ya existe "usuarios" en localStorage y agrego un 5to usuario a usuariosIniciales, al recargar no va a entrar porque cargarUsuarios() se va por la rama de JSON.parse(guardados). Mientras desarrollo lo arreglo borrando "usuarios" en DevTools o corriendo localStorage.removeItem("usuarios") y recargando.
+
+*/
+
+/*
+Respuesta a preguntas:
+
+¿Qué devuelve find cuando no encuentra nada?
+Devuelve undefined.
+
+¿Qué compara validarLogin? (usuario === null)
+Compara si el usuario es exactamente null. Si buscarUsuario devolviera undefined, la comparación no lanza error por sí sola: da false, se salta el if y luego revienta al intentar leer usuario.contrasena.
+
+¿Es undefined === null?
+No, da false (no lanza error).
+
+¿Y qué pasa en el registro? (correoUsuario !== null)
+Tampoco da error por comparar: undefined !== null da true, así que el registro cree que el correo ya está ocupado y rechaza correos nuevos válidos.
+
+Por qué lo arreglé dentro de buscarUsuario:
+Porque tanto validarLogin como validarRegister dependen de buscarUsuario (y si mañana agrego un tercer lugar que busque usuarios, solo tengo que mantener la regla de devolver null en un único sitio).
+*/
+
+/*
+Paso 3 - Resultados de pruebas (Parte C):
+1. Login con usuario existente y contraseña correcta (lpdaniel@gmail.com / ikoon2026) -> "¡Bienvenido, Julio!" (verde).
+2. Login con correo que no existe (nadie@gmail.com) -> "Correo invalido" (rojo).
+3. Login con correo en MAYÚSCULAS (LPDANIEL@GMAIL.COM) -> "¡Bienvenido, Julio!" (verde).
+4. Login con espacios delante o detrás ("  lpdaniel@gmail.com  ") -> "¡Bienvenido, Julio!" (verde).
+5. Login con contraseña incorrecta -> "Contraseña incorrecta" (rojo).
+6. Registro con correo ya existente -> "Este correo ya esta registrado, intenta con otro" (rojo).
+7. Registro con correo nuevo -> recargar página -> login con él -> "¡Bienvenido, <Nombre>!" (verde; persistido en localStorage["usuarios"]).
 */
